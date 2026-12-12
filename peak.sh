@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 API="https://hackclub.com/api/v1/events"
+status_filter="all"
 
 events=$(curl -fsSL "$API")
 
@@ -13,21 +14,22 @@ echo "--My amazing hack club TTY--"
 echo "--"
 echo "Select something"
 
-select choice in "All" "Upcoming" "Ongoing"; do
+select choice in "All" "Upcoming" "Ongoing" "Ended"; do
     case $choice in
         "All")
+            status_filter="all"
             break
             ;;
         "Upcoming")
-            events=$(echo "$events" | jq -r '.data[] | select(.status == "upcoming")')
+            status_filter="upcoming"
             break
             ;;
         "Ongoing")
-            events=$(echo "$events" | jq -r '.data[] | select(.status == "ongoing")')
+            status_filter="ongoing"
             break
             ;;
-        "ended")
-            events=$(echo "$events" | jq -r '.data[] | select(.status == "ended")')
+        "Ended")
+            status_filter="ended"
             break
             ;;
         *)
@@ -36,9 +38,12 @@ select choice in "All" "Upcoming" "Ongoing"; do
         esac
 done
 
-echo "$events" | jq -r '.data[] |
-    "Event: \(.name)
+echo "$events" | jq -r --arg status_filter "$status_filter" '
+    .data []
+    | select($status_filter == "all" or .status == $status_filter)
+    | "Event: \(.name)
     Status: \(.status)
-    Start: \(.start_time)
+    Start: \(.startDate)
+    End: \(.endDate)
     URL: \(.url)
     --"'
