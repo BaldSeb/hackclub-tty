@@ -1,1 +1,8 @@
-Hello!
+# My amazing hackclub events tty script
+Do you think that looking at programs.hackclub.com is too normal for you?
+Then i made the thing for you!
+
+---
+So if you want to check hackclub on your homelab, cloud server or just for the larp this is for you!
+## How does it work?
+so this works by using the events API and the fancy magic they have.
