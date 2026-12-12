@@ -8,9 +8,9 @@ if [ -z "$events" ]; then
     echo "somehow theres no events."
     exit 1
 fi
-
+# yeah
 echo "--My amazing hack club TTY--"
-echo
+echo "--"
 echo "Select something"
 
 select choice in "All" "Upcoming" "Ongoing"; do
