@@ -11,10 +11,12 @@ if [ -z "$events" ]; then
     echo "Fix yo wifi twin"
     exit 1
 fi
+while true; do
 # yeah
-echo "--My amazing hack club TTY--"
-echo "Filter: $status_filter | sort: $sort_order"
-echo "Select something"
+    echo "--My amazing hack club TTY--"
+    echo "Filter: $status_filter | sort: $sort_order"
+    echo "Select something"
+    echo
 
     select choice in "view" "filter" "sort" "exit"; do
         case $choice in
@@ -82,3 +84,4 @@ echo "Select something"
             ;;
         esac
     done
+done
