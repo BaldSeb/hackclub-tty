@@ -12,7 +12,7 @@ if [ -z "$events" ]; then
 fi
 # yeah
 echo "--My amazing hack club TTY--"
-echo "--"
+echo "Filter: $status_filter | sort: $sort_order"
 echo "Select something"
 
 select choice in "All" "Upcoming" "Ongoing" "Ended"; do
