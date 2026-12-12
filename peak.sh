@@ -13,7 +13,9 @@ if [ -z "$events" ]; then
 fi
 while true; do
 # yeah
+    echo "---"
     echo "--My amazing hack club TTY--"
+    echo "---"
     echo "Filter: $status_filter | sort: $sort_order"
     echo "Select something"
     echo
