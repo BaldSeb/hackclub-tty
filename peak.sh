@@ -7,6 +7,7 @@ events=$(curl -fsSL "$API")
 
 if [ -z "$events" ]; then
     echo "somehow theres no events."
+    echo "Fix yo wifi twin"
     exit 1
 fi
 # yeah
